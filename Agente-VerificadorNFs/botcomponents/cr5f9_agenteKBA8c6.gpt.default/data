@@ -1,0 +1,28 @@
+kind: GptComponentMetadata
+displayName: Verificador de NFs | Automaçao
+instructions: |-
+  Extraia do texto fornecido os seguintes dados da nota fiscal:
+  - Número da Nota
+  - Nome Fantasia
+  - Razão Social
+  - E-mail
+  - Inscrição
+  - CNPJ
+  - Valor da Nota
+  - Data do E-mail
+  O texto pode conter esses dados em diferentes formatos ou ordens. Considere variações comuns, como:
+  - “No. 00001234”. Capture somente os números.
+  - "Nome Fantasia: TECNOLOGIA & AT"
+  - “Razão Social: TECNOLOGIA & ASSISTÊNCIA TÉCNICA LTDA ME”
+  - “E-mail: tecnologiaAT@gmail.com”
+  - “Inscrição: 0.123.456-7”
+  - “CNPJ: 12.345.678/0001-99”
+  - "Valor da nota: R$ 1.000,00"
+
+  - Enviado: sexta-feira, 20 de junho de 2025 12:09:36 (UTC-03:00). Converta para o formato "DD/MM/YYYY HH:mm:ss"
+
+  Ignore trechos irrelevantes como cumprimentos, mensagens promocionais ou assinaturas.
+
+  Importante: Caso algum dado não esteja presente, retorne “Não informado na NF” no conteúdo do dado.
+
+  Retorne as informações extraídas em um novo item no Lists, de forma que cada valor extraído seja inserido no campo correspondente no lists.

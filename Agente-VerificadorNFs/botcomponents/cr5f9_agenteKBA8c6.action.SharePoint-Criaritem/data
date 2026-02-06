@@ -1,0 +1,532 @@
+kind: TaskDialog
+inputs:
+  - kind: ManualTaskInput
+    propertyName: table
+    value: 0750f823-b4ac-4f6f-87cb-8d50fbb98aff
+
+  - kind: ManualTaskInput
+    propertyName: dataset
+    value: =true
+
+modelDisplayName: Criar item
+modelDescription: Cria um novo item em uma lista do SharePoint. Endereço removido.
+outputs:
+  - propertyName: "{ContentType}"
+    name: Tipo de conteúdo
+    description: Nome do tipo de Conteúdo do item.
+
+  - propertyName: "{FilenameWithExtension}"
+    name: Nome de arquivo com extensão
+    description: Para bibliotecas, retorna o nome do arquivo incluindo a extensão. Para listas, retorna a propriedade de título.
+
+  - propertyName: "{FullPath}"
+    name: Caminho Completo
+    description: Caminho completo de um item, pasta ou arquivo
+
+  - propertyName: "{HasAttachments}"
+    name: Tem anexos
+    description: Indica a presença de anexos no item.
+
+  - propertyName: "{Identifier}"
+    name: Identificador
+    description: Valor que pode ser usado em ações relacionadas ao arquivo para selecionar um arquivo.
+
+  - propertyName: "{IsFolder}"
+    name: ÉPasta
+    description: Verdadeiro quando o item for uma pasta, caso contrário, é falso.
+
+  - propertyName: "{Link}"
+    name: Link para o item
+    description: Link que pode ser usado para acessar o arquivo ou item de lista. Somente as pessoas com permissões para o item serão capazes de abrir o link.
+
+  - propertyName: "{ModerationComment}"
+    name: Comentários associados à aprovação de conteúdo deste item de lista
+    description: Os comentários associados à moderação do item da lista.
+
+  - propertyName: "{ModerationStatus}"
+    name: Status de aprovação de conteúdo
+    description: "Status de aprovação de conteúdo. Pode ser um dos seguintes: rascunho, pendente, aprovado ou rejeitado"
+
+  - propertyName: "{Name}"
+    name: Nome
+    description: O nome do arquivo do item em bibliotecas de documentos exibe o nome do item nas listas.
+
+  - propertyName: "{Path}"
+    name: Caminho da pasta
+    description: Caminho para a pasta em que o item se encontra em relação ao endereço do site.
+
+  - propertyName: "{Thumbnail}"
+    name: Miniatura
+    description: URL para as miniaturas do item em três tamanhos diferentes, se disponível.
+
+  - propertyName: "{TriggerWindowEndToken}"
+    name: Token de Fim da Janela de Acionamento
+    description: Um token expressando a hora da verificação de fluxo atual. Use isto se desejar verificar se uma ou mais colunas foram modificadas desde a última verificação de fluxo.
+
+  - propertyName: "{TriggerWindowStartToken}"
+    name: Token de Início da Janela de Acionamento
+    description: Um token expressando a hora da última verificação de fluxo. Use isto se desejar verificar se uma ou mais colunas foram modificadas desde a última verificação de fluxo.
+
+  - propertyName: "{VersionNumber}"
+    name: Número da versão
+    description: O número da versão do arquivo ou do item de lista.
+
+  - propertyName: AnalistaRespons_x00e1_vel
+    name: Analista Responsável
+
+  - propertyName: Author
+    name: Criado por
+    description: O usuário que criou este item.
+
+  - propertyName: CNPJ
+    name: CNPJ
+
+  - propertyName: ComplianceAssetId
+    name: ID de Ativo de Conformidade
+
+  - propertyName: Created
+    name: Criado
+    description: Quando este item foi criado.
+
+  - propertyName: DatadoE_x002d_mail
+    name: Data do E-mail
+
+  - propertyName: E_x002d_mail
+    name: E-mail
+
+  - propertyName: Editor
+    name: Modificado por
+    description: O usuário que alterou este item pela última vez.
+
+  - propertyName: ID
+    name: ID
+    description: ID do item de lista. Use esse valor para especificar o item para atuar em outras ações relacionadas à lista.
+
+  - propertyName: Inscri_x00e7__x00e3_o
+    name: Inscrição
+
+  - propertyName: Link
+    name: Link
+
+  - propertyName: MensagemdoE_x002d_mail
+    name: Mensagem do E-mail
+
+  - propertyName: Modified
+    name: Modificado
+    description: Quando este item foi alterado pela última vez.
+
+  - propertyName: NomeFantasia
+    name: Nome Fantasia
+
+  - propertyName: OData__ColorTag
+    name: Pressione Delete para excluir o ícone.
+
+  - propertyName: Raz_x00e3_oSocial
+    name: Razão Social
+
+  - propertyName: Situa_x00e7__x00e3_o
+    name: Situação
+
+  - propertyName: Title
+    name: Título
+
+  - propertyName: ValordaNota
+    name: Valor da Nota
+
+action:
+  kind: InvokeConnectorTaskAction
+  connectionReference: cr5f9_agenteKBA8c6.shared_sharepointonline.shared-sharepointonl-db3c4c1a-000f-422d-be17-eca2ce7bcde1
+  connectionProperties:
+    mode: Maker
+
+  operationId: PostItem
+  dynamicInputSchema:
+    properties:
+      dataset:
+        displayName: Site Address
+        description: "Example: https://contoso.sharepoint.com/sites/sitename"
+        isRequired: true
+        order: 0
+        dynamicValuesConfig:
+          capability: List
+
+        type: String
+        aiSensitivity: High
+
+      item:
+        displayName: Item
+        description: Item to create
+        isRequired: true
+        order: 2
+        type: Any
+
+      table:
+        displayName: List Name
+        description: SharePoint list name
+        isRequired: true
+        order: 1
+        dynamicValuesConfig:
+          capability: List
+
+        type: String
+
+      view:
+        displayName: Limit Columns by View
+        description: Avoid column threshold issues by only using columns defined in a view
+        visibility: Advanced
+        order: 3
+        dynamicValuesConfig:
+          capability: List
+
+        type: String
+
+  dynamicOutputSchema:
+    kind: Record
+    properties:
+      "{ContentType}":
+        displayName: Tipo de conteúdo
+        description: Nome do tipo de Conteúdo do item.
+        order: 29
+        type:
+          kind: Record
+          properties:
+            Id:
+              displayName: Id
+              order: 0
+              dynamicValuesConfig:
+                capability: List
+
+              type: String
+
+            Name:
+              displayName: Name
+              order: 1
+              type: String
+
+      "{FilenameWithExtension}":
+        displayName: Nome de arquivo com extensão
+        description: Para bibliotecas, retorna o nome do arquivo incluindo a extensão. Para listas, retorna a propriedade de título.
+        order: 24
+        type: String
+
+      "{FullPath}":
+        displayName: Caminho Completo
+        description: Caminho completo de um item, pasta ou arquivo
+        order: 26
+        type: String
+
+      "{HasAttachments}":
+        displayName: Tem anexos
+        description: Indica a presença de anexos no item.
+        order: 30
+        type: Boolean
+
+      "{Identifier}":
+        displayName: Identificador
+        description: Valor que pode ser usado em ações relacionadas ao arquivo para selecionar um arquivo.
+        order: 19
+        type: String
+
+      "{IsFolder}":
+        displayName: ÉPasta
+        description: Verdadeiro quando o item for uma pasta, caso contrário, é falso.
+        order: 20
+        type: Boolean
+
+      "{Link}":
+        displayName: Link para o item
+        description: Link que pode ser usado para acessar o arquivo ou item de lista. Somente as pessoas com permissões para o item serão capazes de abrir o link.
+        order: 22
+        type: String
+
+      "{ModerationComment}":
+        displayName: Comentários associados à aprovação de conteúdo deste item de lista
+        description: Os comentários associados à moderação do item da lista.
+        order: 28
+        type: String
+
+      "{ModerationStatus}":
+        displayName: Status de aprovação de conteúdo
+        description: "Status de aprovação de conteúdo. Pode ser um dos seguintes: rascunho, pendente, aprovado ou rejeitado"
+        order: 27
+        type: String
+
+      "{Name}":
+        displayName: Nome
+        description: O nome do arquivo do item em bibliotecas de documentos exibe o nome do item nas listas.
+        order: 23
+        type: String
+
+      "{Path}":
+        displayName: Caminho da pasta
+        description: Caminho para a pasta em que o item se encontra em relação ao endereço do site.
+        order: 25
+        type: String
+
+      "{Thumbnail}":
+        displayName: Miniatura
+        description: URL para as miniaturas do item em três tamanhos diferentes, se disponível.
+        order: 21
+        type:
+          kind: Record
+          properties:
+            Large:
+              displayName: Large
+              description: URL para a miniatura de maior tamanho do item, se disponível.
+              order: 2
+              type: String
+
+            Medium:
+              displayName: Medium
+              description: URL para a miniatura de tamanho padrão do item, se disponível.
+              order: 1
+              type: String
+
+            Small:
+              displayName: Small
+              description: URL para a miniatura pequena e altamente compactada do item, se disponível.
+              order: 0
+              type: String
+
+      "{TriggerWindowEndToken}":
+        displayName: Token de Fim da Janela de Acionamento
+        description: Um token expressando a hora da verificação de fluxo atual. Use isto se desejar verificar se uma ou mais colunas foram modificadas desde a última verificação de fluxo.
+        order: 33
+        type: String
+
+      "{TriggerWindowStartToken}":
+        displayName: Token de Início da Janela de Acionamento
+        description: Um token expressando a hora da última verificação de fluxo. Use isto se desejar verificar se uma ou mais colunas foram modificadas desde a última verificação de fluxo.
+        order: 32
+        type: String
+
+      "{VersionNumber}":
+        displayName: Número da versão
+        description: O número da versão do arquivo ou do item de lista.
+        order: 31
+        type: String
+
+      AnalistaRespons_x00e1_vel:
+        displayName: Analista Responsável
+        order: 3
+        type:
+          kind: Record
+          properties:
+            Claims:
+              displayName: Claims
+              order: 0
+              dynamicValuesConfig:
+                capability: List
+
+              type: String
+
+            Department:
+              displayName: Department
+              order: 4
+              type: String
+
+            DisplayName:
+              displayName: DisplayName
+              order: 1
+              type: String
+
+            Email:
+              displayName: Email
+              order: 2
+              type: String
+
+            JobTitle:
+              displayName: JobTitle
+              order: 5
+              type: String
+
+            Picture:
+              displayName: Picture
+              order: 3
+              type: String
+
+      Author:
+        displayName: Criado por
+        description: O usuário que criou este item.
+        order: 17
+        type:
+          kind: Record
+          properties:
+            Claims:
+              displayName: Claims
+              description: Identificador interno do usuário que criou este item.
+              order: 0
+              dynamicValuesConfig:
+                capability: List
+
+              type: String
+
+            Department:
+              displayName: Department
+              description: Nome do departamento do usuário que criou este item.
+              order: 4
+              type: String
+
+            DisplayName:
+              displayName: DisplayName
+              description: O nome do usuário que criou este item.
+              order: 1
+              type: String
+
+            Email:
+              displayName: Email
+              description: Endereço de email do usuário que criou este item.
+              order: 2
+              type: String
+
+            JobTitle:
+              displayName: JobTitle
+              description: Cargo do usuário que criou este item.
+              order: 5
+              type: String
+
+            Picture:
+              displayName: Picture
+              description: Vincular a uma imagem do usuário que criou este item.
+              order: 3
+              type: String
+
+      CNPJ:
+        displayName: CNPJ
+        order: 8
+        type: String
+
+      ComplianceAssetId:
+        displayName: ID de Ativo de Conformidade
+        order: 14
+        type: String
+
+      Created:
+        displayName: Criado
+        description: Quando este item foi criado.
+        order: 16
+        type: DateTime
+
+      DatadoE_x002d_mail:
+        displayName: Data do E-mail
+        order: 11
+        type: String
+
+      E_x002d_mail:
+        displayName: E-mail
+        order: 6
+        type: String
+
+      Editor:
+        displayName: Modificado por
+        description: O usuário que alterou este item pela última vez.
+        order: 18
+        type:
+          kind: Record
+          properties:
+            Claims:
+              displayName: Claims
+              description: Identificador interno do usuário que alterou este item pela última vez.
+              order: 0
+              dynamicValuesConfig:
+                capability: List
+
+              type: String
+
+            Department:
+              displayName: Department
+              description: Nome do departamento do usuário que alterou este item pela última vez.
+              order: 4
+              type: String
+
+            DisplayName:
+              displayName: DisplayName
+              description: O nome do usuário que alterou este item pela última vez.
+              order: 1
+              type: String
+
+            Email:
+              displayName: Email
+              description: Endereço de email do usuário que alterou este item pela última vez.
+              order: 2
+              type: String
+
+            JobTitle:
+              displayName: JobTitle
+              description: Cargo do usuário que alterou este item pela última vez.
+              order: 5
+              type: String
+
+            Picture:
+              displayName: Picture
+              description: Link para uma imagem do usuário que alterou este item pela última vez.
+              order: 3
+              type: String
+
+      ID:
+        displayName: ID
+        description: ID do item de lista. Use esse valor para especificar o item para atuar em outras ações relacionadas à lista.
+        order: 0
+        type: Number
+
+      Inscri_x00e7__x00e3_o:
+        displayName: Inscrição
+        order: 7
+        type: String
+
+      Link:
+        displayName: Link
+        order: 10
+        type: String
+
+      MensagemdoE_x002d_mail:
+        displayName: Mensagem do E-mail
+        order: 15
+        type: String
+
+      Modified:
+        displayName: Modificado
+        description: Quando este item foi alterado pela última vez.
+        order: 12
+        type: DateTime
+
+      NomeFantasia:
+        displayName: Nome Fantasia
+        order: 4
+        type: String
+
+      OData__ColorTag:
+        displayName: Pressione Delete para excluir o ícone.
+        order: 13
+        type: String
+
+      Raz_x00e3_oSocial:
+        displayName: Razão Social
+        order: 5
+        type: String
+
+      Situa_x00e7__x00e3_o:
+        displayName: Situação
+        order: 2
+        type:
+          kind: Record
+          properties:
+            Value:
+              displayName: Value
+              order: 0
+              dynamicValuesConfig:
+                capability: List
+
+              type: String
+
+      Title:
+        displayName: Título
+        order: 1
+        type: String
+
+      ValordaNota:
+        displayName: Valor da Nota
+        order: 9
+        type: String
+
+outputMode: All

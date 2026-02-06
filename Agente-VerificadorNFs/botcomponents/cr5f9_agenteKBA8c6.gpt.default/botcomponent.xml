@@ -1,0 +1,11 @@
+<botcomponent schemaname="cr5f9_agenteKBA8c6.gpt.default">
+  <componenttype>15</componenttype>
+  <description>Agente de Processamento Automatizado responsável por verificar e-mails com notas fiscais, extrair os dados relevantes do conteúdo e repassá-los para o processo que for necessário. OBS: Por serem dados  sensíveis, removi a base de conhecimento.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Verificador de NFs | Automaçao</name>
+  <parentbotid>
+    <schemaname>cr5f9_agenteKBA8c6</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

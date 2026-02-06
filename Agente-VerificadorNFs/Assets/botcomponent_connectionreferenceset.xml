@@ -1,0 +1,5 @@
+<botcomponent_connectionreferenceset>
+  <botcomponent_connectionreference botcomponentid.schemaname="cr5f9_agenteKBA8c6.action.SharePoint-Criaritem" connectionreferenceid.connectionreferencelogicalname="cr5f9_agenteKBA8c6.shared_sharepointonline.shared-sharepointonl-db3c4c1a-000f-422d-be17-eca2ce7bcde1">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_connectionreference>
+</botcomponent_connectionreferenceset>

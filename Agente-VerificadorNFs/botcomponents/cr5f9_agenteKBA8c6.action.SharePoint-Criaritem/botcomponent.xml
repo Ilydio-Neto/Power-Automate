@@ -1,0 +1,10 @@
+<botcomponent schemaname="cr5f9_agenteKBA8c6.action.SharePoint-Criaritem">
+  <componenttype>9</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>SharePoint - Criar item</name>
+  <parentbotid>
+    <schemaname>cr5f9_agenteKBA8c6</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>
